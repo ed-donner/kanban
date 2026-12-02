@@ -1,25 +1,56 @@
-# Kanban Project Manager
+# Kanban
 
-## Instructions
+A single-board Kanban project manager with a focused, polished interface. Built as the Week 1 MVP for the Complete AI Coder Course.
 
-This is a skeleton project to be the basis for your Kanban project for Week 1 of the Complete AI Coder Course. See the course resources for more.
+The board has five renameable columns, cards with a title and details, add and delete, and drag and drop between columns. It opens with dummy data and keeps all state in the browser; there is no persistence, authentication, or extra functionality.
 
-You should clone this repo within your projects directory with:
+## Stack
 
-`git clone https://github.com/ed-donner/kanban.git`
+Next.js 16 (App Router, client-rendered), React 19, Tailwind CSS 4, dnd-kit, and Lucide icons.
 
-And then refine the AGENTS.md before using in your Coding Agent of choice.
+Tests use Vitest and Testing Library for units and components, and Playwright for integration.
 
-If you don't have git installed, you can [install it here](https://git-scm.com/install/) and you might need to reboot afterwards.
+## Run
 
-## Contributing your AGENTS.md
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-If you have suggested AGENTS.md changes that have worked well for you, please contribute them to benefit other students! Follow the instructions linked [here](https://edwarddonner.com/pr) to raise a PR to put it in community_contributions. Name your file something like ED_DONNER_AGENTS.md but with your name..
+Open http://localhost:3000.
 
-I can't wait to see your changes.
+## Test
 
-## Posting your app
+```bash
+cd frontend
+npm test
+npx playwright install chromium
+npm run e2e
+```
 
-When you've successfully built a Kanban app, if you'd like to post about it on LinkedIn and tag me, then I'll weigh in to amplify your success and draw more attention to your achievements.
+See the [development guide](docs/guides/development.md) for all commands and layout details.
 
-If you see other students doing this, please weigh in yourself to add your support and encouragement. It's so helpful for the community if we support each other.
+## Architecture
+
+```mermaid
+graph LR
+  Page[app/page.tsx] --> Board[Board client component]
+  Data[lib/data.ts dummy board] --> Board
+  Board --> Reducer[lib/board.ts reducer]
+  Reducer --> Board
+  Board --> Columns[Column, CardItem, AddCardForm]
+  Columns --> Board
+```
+
+The board is a single client component backed by a `useReducer` state machine. Columns hold ordered card IDs; cards live in a lookup map. See the [project structure](docs/guides/development.md#project-structure) for the file map.
+
+## Requirements
+
+The canonical business requirements, technical constraints, palette, and coding standards live in [AGENTS.md](AGENTS.md).
+
+## Documentation
+
+- [Documentation index](docs/README.md)
+- [Development guide](docs/guides/development.md)
+- [Completed MVP plan](docs/history/MVP_PLAN.md)
