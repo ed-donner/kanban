@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-accent: #ecad0a;
+  --color-primary: #209dd7;
+  --color-secondary: #753991;
+  --color-navy: #032147;
+  --color-muted: #888888;
+  --color-canvas: #f4f7fb;
+  --font-sans: var(--font-geist);
+}
+
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .progress-slider {
+    height: 6px;
+    appearance: none;
+    cursor: pointer;
+    border-radius: 9999px;
+    background-color: --alpha(var(--color-navy) / 10%);
+  }
+
+  /* Browsers drop a rule containing an unknown selector, so these cannot be combined. */
+  .progress-slider::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    appearance: none;
+    border: 3px solid var(--color-primary);
+    border-radius: 9999px;
+    background: white;
+  }
+
+  .progress-slider::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 14px;
+    height: 14px;
+    border: 3px solid var(--color-primary);
+    border-radius: 9999px;
+    background: white;
+  }
+}
